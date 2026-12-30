@@ -5,6 +5,7 @@ import { type Hotel, type Offer } from '../shared'
 import { Explore, defaultFilters, type Filters } from './Search'
 import { api, errorText, Modal } from './ui'
 import { Trips } from './Trips'
+import { Admin } from './Admin'
 import { Detail } from './Detail'
 
 const navigation = [
@@ -142,6 +143,10 @@ export default function Home() {
             ))}
           </nav>
           <div className="tools navEnd">
+            <button className="link" onClick={() => go('admin')}>
+              Hotel portal
+              <ArrowUpRight />
+            </button>
             <button className="account" aria-label="Guest profile" onClick={() => profileOpen(true)}>
               <UserRound size={21} />
             </button>
@@ -183,7 +188,9 @@ export default function Home() {
             </button>
           </div>
         )}
-        {!hotels.length ? null : page === 'trips' ? (
+        {!hotels.length ? null : page === 'admin' ? (
+          <Admin />
+        ) : page === 'trips' ? (
           <Trips hotels={hotels} home={home} />
         ) : h ? (
           <Detail
