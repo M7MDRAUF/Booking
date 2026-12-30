@@ -107,3 +107,89 @@ export function hold(db: Pool, user: string, key: string, id: string) {
     return saveHold(c, user, 'public', q.offer, q)
   })
 }
+
+export const displayFields = `id,ref,offer,expiry,created,
+ case when state='HELD' and expiry<=clock_timestamp() then 'EXPIRED' else state end state`
+export async function mine(db: Db, user: string) {
+  return (
+    await db.query<Booking>(
+      'select ' +
+        displayFields +
+        " from reservation where owner=$1 and scope='public' order by created desc",
+      [user],
+    )
+  ).rows
+}
+async function get(db: Db, user: string, id: string, locked = false) {
+  const {
+    rows: [b],
+  } = await db.query<Booking>(
+    'select ' +
+      fields +
+      " from reservation where owner=$1 and id=$2 and scope='public'" +
+      (locked ? ' for update' : ''),
+    [user, id],
+  )
+  if (!b) throw new Problem(404, 'NOT_FOUND')
+  return b
+}
+type Range = { arrival: string; departure: string }
+const move = (o: Offer, d: Range) => ({ ...o, arrival: d.arrival, departure: d.departure })
+function flexible(b: Booking, time: Date) {
+  if (b.state !== 'CONFIRMED' || !b.offer.cancelUntil || Date.parse(b.offer.cancelUntil) <= +time)
+    throw new Problem(409, 'POLICY')
+}
+export async function preview(db: Db, user: string, id: string, d: Range) {
+  const b = await get(db, user, id)
+  flexible(b, await clock(db))
+  return current(db, move(b.offer, d), 'public', undefined, id)
+}
+export function change(
+  db: Pool,
+  user: string,
+  key: string,
+  id: string,
+  op: 'cancel' | 'confirm' | 'modify',
+  next?: Range & { total: number },
+) {
+  return once(db, user, key, op, { id, next }, async (c) => {
+    const initial = await get(c, user, id)
+    await lockDays(c, initial.offer, next && move(initial.offer, next))
+    const b = await get(c, user, id, true)
+    if (b.offer.arrival !== initial.offer.arrival || b.offer.departure !== initial.offer.departure)
+      throw new Problem(409, 'STALE')
+    const t = await clock(c)
+    if (b.state === 'HELD' && +new Date(b.expiry) <= +t) throw new Problem(410, 'HOLD_EXPIRED')
+    if ((op === 'confirm' && b.state === 'CONFIRMED') || (op === 'cancel' && b.state === 'CANCELLED'))
+      return b
+    if (op === 'confirm') {
+      if (b.state !== 'HELD') throw new Problem(409, 'POLICY')
+      await c.query(
+        "update reservation set state='CONFIRMED',ref='RH-'||upper(substr(id::text,1,8))||upper(substr(id::text,25,4)) where id=$1",
+        [id],
+      )
+    } else if (op === 'cancel') {
+      if (b.state !== 'HELD') flexible(b, t)
+      await c.query("update reservation set state='CANCELLED' where id=$1", [id])
+    } else {
+      flexible(b, t)
+      if (!next) throw new Problem(400, 'INVALID')
+      const fresh = await current(c, move(b.offer, next), 'public', t, id)
+      if (fresh.total !== next.total) throw new Problem(409, 'PRICE_CHANGED')
+      await c.query('update reservation set offer=$2,arrival=$3,departure=$4 where id=$1', [
+        id,
+        fresh,
+        next.arrival,
+        next.departure,
+      ])
+      await c.query('delete from reservation_night where booking=$1', [id])
+      await lines(c, id, fresh)
+    }
+    const updated = await get(c, user, id)
+    await event(c, 'public', user, op === 'modify' ? 'MODIFIED' : updated.state, {
+      id,
+      ref: updated.ref,
+    })
+    return updated
+  })
+}
