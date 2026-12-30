@@ -1,0 +1,53 @@
+services:
+  setup:
+    image: node:24.24.0-bookworm-slim
+    network_mode: none
+    command: ["node", "/bootstrap.mjs"]
+    volumes:
+      - ./docker/init.mjs:/bootstrap.mjs:ro
+      - settings:/config
+      - dbinit:/initdb
+    restart: "no"
+
+  db:
+    image: postgres:18.7-alpine
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+    environment:
+      POSTGRES_DB: rihal
+      POSTGRES_PASSWORD_FILE: /docker-entrypoint-initdb.d/owner.password
+    command: ["postgres", "-c", "max_connections=160", "-c", "jit=off"]
+    volumes:
+      - database:/var/lib/postgresql
+      - dbinit:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d rihal"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${RIHAL_PORT:-3418}:3418"
+    volumes:
+      - settings:/config:ro
+    init: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3418/api/init',{headers:{'X-Rihal':'health'}}).then(r=>{if(!r.ok)process.exit(1)})"]
+      interval: 10s
+      timeout: 5s
+      start_period: 5s
+      retries: 10
+
+volumes:
+  settings:
+  database:
+  dbinit:

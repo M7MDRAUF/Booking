@@ -1,0 +1,1286 @@
+{
+  "startedAt": "2026-12-30T06:07:02.770Z",
+  "node": "v24.24.0",
+  "platform": "win32",
+  "maxPool": 108,
+  "endpoint": "POST /api/holds",
+  "note": "Loopback. Total time includes deliberate synchronization on a shared night row. Independent empty booking schemas. Not throughput.",
+  "rounds": [
+    {
+      "scenario": "same-stay",
+      "postgres": "18.7",
+      "requests": 100,
+      "evenRange": [
+        "2027-01-09",
+        "2027-01-12"
+      ],
+      "oddRange": [
+        "2027-01-09",
+        "2027-01-12"
+      ],
+      "concurrentWaiters": 100,
+      "elapsedToGate": 276,
+      "elapsedMs": 1534,
+      "holds": 1,
+      "soldOut": 99,
+      "technicalErrors": 0,
+      "stored": 1,
+      "nights": [
+        {
+          "night": "2027-01-09",
+          "booking": "2d2dbeb9-14c8-4e10-9dba-4ad1dfe682e0"
+        },
+        {
+          "night": "2027-01-10",
+          "booking": "2d2dbeb9-14c8-4e10-9dba-4ad1dfe682e0"
+        },
+        {
+          "night": "2027-01-11",
+          "booking": "2d2dbeb9-14c8-4e10-9dba-4ad1dfe682e0"
+        }
+      ],
+      "otherGuestConfirmStatus": 404,
+      "rows": [
+        {
+          "index": 0,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 645
+        },
+        {
+          "index": 1,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 322
+        },
+        {
+          "index": 2,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 407
+        },
+        {
+          "index": 3,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 393
+        },
+        {
+          "index": 4,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 555
+        },
+        {
+          "index": 5,
+          "status": 201,
+          "outcome": "HELD",
+          "ms": 295,
+          "id": "2d2dbeb9-14c8-4e10-9dba-4ad1dfe682e0"
+        },
+        {
+          "index": 6,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 668
+        },
+        {
+          "index": 7,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 727
+        },
+        {
+          "index": 8,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 543
+        },
+        {
+          "index": 9,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 357
+        },
+        {
+          "index": 10,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 578
+        },
+        {
+          "index": 11,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 480
+        },
+        {
+          "index": 12,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 608
+        },
+        {
+          "index": 13,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 621
+        },
+        {
+          "index": 14,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 679
+        },
+        {
+          "index": 15,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 690
+        },
+        {
+          "index": 16,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 309
+        },
+        {
+          "index": 17,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1351
+        },
+        {
+          "index": 18,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1042
+        },
+        {
+          "index": 19,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1220
+        },
+        {
+          "index": 20,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 888
+        },
+        {
+          "index": 21,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1451
+        },
+        {
+          "index": 22,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 762
+        },
+        {
+          "index": 23,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 751
+        },
+        {
+          "index": 24,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 518
+        },
+        {
+          "index": 25,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 503
+        },
+        {
+          "index": 26,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1410
+        },
+        {
+          "index": 27,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 567
+        },
+        {
+          "index": 28,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 702
+        },
+        {
+          "index": 29,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 806
+        },
+        {
+          "index": 30,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 899
+        },
+        {
+          "index": 31,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1280
+        },
+        {
+          "index": 32,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 530
+        },
+        {
+          "index": 33,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1435
+        },
+        {
+          "index": 34,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1095
+        },
+        {
+          "index": 35,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 840
+        },
+        {
+          "index": 36,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1484
+        },
+        {
+          "index": 37,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 492
+        },
+        {
+          "index": 38,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 926
+        },
+        {
+          "index": 39,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 852
+        },
+        {
+          "index": 40,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 457
+        },
+        {
+          "index": 41,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 739
+        },
+        {
+          "index": 42,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 433
+        },
+        {
+          "index": 43,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 633
+        },
+        {
+          "index": 44,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 864
+        },
+        {
+          "index": 45,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 977
+        },
+        {
+          "index": 46,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 876
+        },
+        {
+          "index": 47,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1399
+        },
+        {
+          "index": 48,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1119
+        },
+        {
+          "index": 49,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 793
+        },
+        {
+          "index": 50,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1463
+        },
+        {
+          "index": 51,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 468
+        },
+        {
+          "index": 52,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 817
+        },
+        {
+          "index": 53,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 780
+        },
+        {
+          "index": 54,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1291
+        },
+        {
+          "index": 55,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 595
+        },
+        {
+          "index": 56,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 829
+        },
+        {
+          "index": 57,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1497
+        },
+        {
+          "index": 58,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 380
+        },
+        {
+          "index": 59,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1474
+        },
+        {
+          "index": 60,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1031
+        },
+        {
+          "index": 61,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1066
+        },
+        {
+          "index": 62,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1019
+        },
+        {
+          "index": 63,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 345
+        },
+        {
+          "index": 64,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 656
+        },
+        {
+          "index": 65,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 446
+        },
+        {
+          "index": 66,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1004
+        },
+        {
+          "index": 67,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1083
+        },
+        {
+          "index": 68,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 938
+        },
+        {
+          "index": 69,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1143
+        },
+        {
+          "index": 70,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 992
+        },
+        {
+          "index": 71,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 964
+        },
+        {
+          "index": 72,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1054
+        },
+        {
+          "index": 73,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 949
+        },
+        {
+          "index": 74,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 715
+        },
+        {
+          "index": 75,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1156
+        },
+        {
+          "index": 76,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1232
+        },
+        {
+          "index": 77,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1244
+        },
+        {
+          "index": 78,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1256
+        },
+        {
+          "index": 79,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1131
+        },
+        {
+          "index": 80,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 368
+        },
+        {
+          "index": 81,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1106
+        },
+        {
+          "index": 82,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 911
+        },
+        {
+          "index": 83,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1169
+        },
+        {
+          "index": 84,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1268
+        },
+        {
+          "index": 85,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1195
+        },
+        {
+          "index": 86,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1208
+        },
+        {
+          "index": 87,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1184
+        },
+        {
+          "index": 88,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 334
+        },
+        {
+          "index": 89,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1338
+        },
+        {
+          "index": 90,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1388
+        },
+        {
+          "index": 91,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1423
+        },
+        {
+          "index": 92,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1304
+        },
+        {
+          "index": 93,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1375
+        },
+        {
+          "index": 94,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1363
+        },
+        {
+          "index": 95,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1327
+        },
+        {
+          "index": 96,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 421
+        },
+        {
+          "index": 97,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1315
+        },
+        {
+          "index": 98,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1534
+        },
+        {
+          "index": 99,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1516
+        }
+      ]
+    },
+    {
+      "scenario": "overlap-one-night",
+      "postgres": "18.7",
+      "requests": 100,
+      "evenRange": [
+        "2027-01-09",
+        "2027-01-12"
+      ],
+      "oddRange": [
+        "2027-01-11",
+        "2027-01-14"
+      ],
+      "concurrentWaiters": 100,
+      "elapsedToGate": 232,
+      "elapsedMs": 1883,
+      "holds": 1,
+      "soldOut": 99,
+      "technicalErrors": 0,
+      "stored": 1,
+      "nights": [
+        {
+          "night": "2027-01-11",
+          "booking": "1d5b4c1a-5383-4405-9a36-21ec16453ed2"
+        },
+        {
+          "night": "2027-01-12",
+          "booking": "1d5b4c1a-5383-4405-9a36-21ec16453ed2"
+        },
+        {
+          "night": "2027-01-13",
+          "booking": "1d5b4c1a-5383-4405-9a36-21ec16453ed2"
+        }
+      ],
+      "otherGuestConfirmStatus": 404,
+      "rows": [
+        {
+          "index": 0,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1183
+        },
+        {
+          "index": 1,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 460
+        },
+        {
+          "index": 2,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1371
+        },
+        {
+          "index": 3,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 335
+        },
+        {
+          "index": 4,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1273
+        },
+        {
+          "index": 5,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 356
+        },
+        {
+          "index": 6,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1197
+        },
+        {
+          "index": 7,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 758
+        },
+        {
+          "index": 8,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1328
+        },
+        {
+          "index": 9,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 844
+        },
+        {
+          "index": 10,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1285
+        },
+        {
+          "index": 11,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 442
+        },
+        {
+          "index": 12,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1212
+        },
+        {
+          "index": 13,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 318
+        },
+        {
+          "index": 14,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1260
+        },
+        {
+          "index": 15,
+          "status": 201,
+          "outcome": "HELD",
+          "ms": 279,
+          "id": "1d5b4c1a-5383-4405-9a36-21ec16453ed2"
+        },
+        {
+          "index": 16,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1601
+        },
+        {
+          "index": 17,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 629
+        },
+        {
+          "index": 18,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1565
+        },
+        {
+          "index": 19,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 655
+        },
+        {
+          "index": 20,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1494
+        },
+        {
+          "index": 21,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 827
+        },
+        {
+          "index": 22,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1343
+        },
+        {
+          "index": 23,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 410
+        },
+        {
+          "index": 24,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1357
+        },
+        {
+          "index": 25,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 640
+        },
+        {
+          "index": 26,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1134
+        },
+        {
+          "index": 27,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 671
+        },
+        {
+          "index": 28,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1297
+        },
+        {
+          "index": 29,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 606
+        },
+        {
+          "index": 30,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1116
+        },
+        {
+          "index": 31,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 808
+        },
+        {
+          "index": 32,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1530
+        },
+        {
+          "index": 33,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 541
+        },
+        {
+          "index": 34,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1460
+        },
+        {
+          "index": 35,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 516
+        },
+        {
+          "index": 36,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1476
+        },
+        {
+          "index": 37,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 376
+        },
+        {
+          "index": 38,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1390
+        },
+        {
+          "index": 39,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 571
+        },
+        {
+          "index": 40,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1409
+        },
+        {
+          "index": 41,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 559
+        },
+        {
+          "index": 42,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1249
+        },
+        {
+          "index": 43,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 775
+        },
+        {
+          "index": 44,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1225
+        },
+        {
+          "index": 45,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 724
+        },
+        {
+          "index": 46,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 300
+        },
+        {
+          "index": 47,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 528
+        },
+        {
+          "index": 48,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1427
+        },
+        {
+          "index": 49,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 491
+        },
+        {
+          "index": 50,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1154
+        },
+        {
+          "index": 51,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 741
+        },
+        {
+          "index": 52,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1684
+        },
+        {
+          "index": 53,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 949
+        },
+        {
+          "index": 54,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1838
+        },
+        {
+          "index": 55,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1037
+        },
+        {
+          "index": 56,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1822
+        },
+        {
+          "index": 57,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 981
+        },
+        {
+          "index": 58,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1442
+        },
+        {
+          "index": 59,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 862
+        },
+        {
+          "index": 60,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1775
+        },
+        {
+          "index": 61,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 503
+        },
+        {
+          "index": 62,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1790
+        },
+        {
+          "index": 63,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 686
+        },
+        {
+          "index": 64,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1702
+        },
+        {
+          "index": 65,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1055
+        },
+        {
+          "index": 66,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1236
+        },
+        {
+          "index": 67,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 967
+        },
+        {
+          "index": 68,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1883
+        },
+        {
+          "index": 69,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 477
+        },
+        {
+          "index": 70,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1311
+        },
+        {
+          "index": 71,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 618
+        },
+        {
+          "index": 72,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1580
+        },
+        {
+          "index": 73,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1017
+        },
+        {
+          "index": 74,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1652
+        },
+        {
+          "index": 75,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 594
+        },
+        {
+          "index": 76,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1545
+        },
+        {
+          "index": 77,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 583
+        },
+        {
+          "index": 78,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1510
+        },
+        {
+          "index": 79,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 705
+        },
+        {
+          "index": 80,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1742
+        },
+        {
+          "index": 81,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 931
+        },
+        {
+          "index": 82,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1757
+        },
+        {
+          "index": 83,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 916
+        },
+        {
+          "index": 84,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1667
+        },
+        {
+          "index": 85,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 879
+        },
+        {
+          "index": 86,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1635
+        },
+        {
+          "index": 87,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1073
+        },
+        {
+          "index": 88,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1868
+        },
+        {
+          "index": 89,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 897
+        },
+        {
+          "index": 90,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1804
+        },
+        {
+          "index": 91,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 425
+        },
+        {
+          "index": 92,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1853
+        },
+        {
+          "index": 93,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1000
+        },
+        {
+          "index": 94,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1722
+        },
+        {
+          "index": 95,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 792
+        },
+        {
+          "index": 96,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1172
+        },
+        {
+          "index": 97,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 394
+        },
+        {
+          "index": 98,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1618
+        },
+        {
+          "index": 99,
+          "status": 409,
+          "outcome": "SOLD_OUT",
+          "ms": 1100
+        }
+      ]
+    }
+  ]
+}

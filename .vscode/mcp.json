@@ -1,0 +1,16 @@
+{
+  "servers": {
+    "rihal-diagnostics": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${userHome}/.vscode/extensions/newbpydev.mcp-diagnostics-extension-1.4.1/scripts/mcp-server.js"
+      ],
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "NODE_ENV": "production",
+        "MCP_DEBUG": "false"
+      }
+    }
+  }
+}
