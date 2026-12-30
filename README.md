@@ -1,31 +1,31 @@
 # Rihal · Hotel Booking System
 
-[Live demo](https://booking.vprox.tech/) · [Race lab](https://booking.vprox.tech/#lab) · [Run locally](#quick-start) · [Architecture](#architecture) · [Concurrency](#concurrency-and-retries) · [HTTP API](#http-api) · [Verification](#verification)
+**Homepage** · [https://booking.vprox.tech/](https://booking.vprox.tech/) · [Race lab](https://booking.vprox.tech/#lab) · [Run locally](#quick-start) · [Architecture](#architecture) · [Concurrency](#concurrency-and-retries) · [HTTP API](#http-api) · [Verification](#verification)
 
-Two guests want the last room. One checks in on January 6 and leaves on January 9. The other checks in on January 8 and leaves on January 11. **Only the night of January 8 overlaps.** Rihal lets you send both requests, watch one guest hold the room for 30 seconds and see what happens when that hold expires.
+Search six fictional hotels, compare nightly rates, hold a room for 30 seconds and manage your stay. Staff can adjust prices, availability and departure restrictions. No payments are collected and no real rooms are reserved.
 
-The application also supports regular bookings at six fictional hotels. Guests can compare rates, book a stay and manage their trips. Staff can adjust prices, availability and departure restrictions. No payments are collected and no real rooms are reserved.
+[![Rihal homepage with destination search, stay dates and featured hotels](docs/screens/explore.png)](https://booking.vprox.tech/)
 
-**[Measured locally](#reproduce-the-race)** · 100 simultaneous requests for the last room produced one hold and 99 sold-out responses in each of two scenarios.
+The [hosted demo](https://booking.vprox.tech/) uses Google sign-in and saves your booking history. A local clone uses signed browser sessions and runs without Google credentials. The screenshots show the local application.
 
-![Rihal Race lab showing two three-night stays that share January 8](docs/screens/lab.png)
+<details>
+<summary>View the mobile homepage</summary>
+
+<img src="docs/screens/mobile.png" width="320" alt="Rihal hotel search on a narrow mobile screen">
+
+</details>
 
 ## Try it
+
+Two guests want the last room. One checks in on January 6 and leaves on January 9. The other checks in on January 8 and leaves on January 11. **Only the night of January 8 overlaps.**
 
 1. Open [Race lab](https://booking.vprox.tech/#lab), sign in with Google and choose **Race for the last room**. One guest gets the hold. The other sees **Sold out**.
 2. Let the countdown finish. Check the attempt history, then race again and confirm the winning hold. The lab has its own inventory and cannot consume rooms in the public catalog.
 3. Open **Explore**, search for **Dubai** and choose a **Flexible** rate. Hold and confirm the room, then open **My trips** to review a date change and the new total. Cancel the demo stay when you finish.
 
-The [hosted demo](https://booking.vprox.tech/) adds Google sign-in and account history. A local clone uses signed browser sessions and runs without Google credentials. The screenshots show the local application.
+**[Measured locally](#reproduce-the-race)** · 100 simultaneous requests for the last room produced one hold and 99 sold-out responses in each of two scenarios.
 
-<details>
-<summary>Explore the desktop and mobile layouts</summary>
-
-![Hotel search and featured stays on desktop](docs/screens/explore.png)
-
-<img src="docs/screens/mobile.png" width="320" alt="Rihal hotel search on a narrow mobile screen">
-
-</details>
+![Rihal Race lab showing two three-night stays that share January 8](docs/screens/lab.png)
 
 ## Quick start
 
