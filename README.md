@@ -1,10 +1,12 @@
 # Rihal · Hotel Booking System
 
-[Live demo](https://booking.vprox.tech/) · [Race lab](https://booking.vprox.tech/#lab) · [Run locally](#quick-start) · [HTTP API](#http-api) · [Verification](#verification)
+[Live demo](https://booking.vprox.tech/) · [Race lab](https://booking.vprox.tech/#lab) · [Run locally](#quick-start) · [Architecture](#architecture) · [Concurrency](#concurrency-and-retries) · [HTTP API](#http-api) · [Verification](#verification)
 
 Two guests want the last room. One checks in on January 6 and leaves on January 9. The other checks in on January 8 and leaves on January 11. **Only the night of January 8 overlaps.** Rihal lets you send both requests, watch one guest hold the room for 30 seconds and see what happens when that hold expires.
 
 The application also supports regular bookings at six fictional hotels. Guests can compare rates, book a stay and manage their trips. Staff can adjust prices, availability and departure restrictions. No payments are collected and no real rooms are reserved.
+
+**[Measured locally](#reproduce-the-race)** · 100 simultaneous requests for the last room produced one hold and 99 sold-out responses in each of two scenarios.
 
 ![Rihal Race lab showing two three-night stays that share January 8](docs/screens/lab.png)
 
@@ -89,6 +91,177 @@ The default data directory is `%LOCALAPPDATA%\.rihal-stays` on Windows and `~/.r
 - **Local sessions** — A signed, HTTP-only cookie identifies the guest for up to 30 days. Clearing it loses access to that guest's reservations. Legacy cookies get only the remainder of the migration window. Saved hotels use browser storage.
 - **Race lab** — Each local session has a separate round. The browser polls every 1.2 seconds and refreshes at expiry. Confirm the winner and choose **Reset demo** to start again locally. The hosted version keeps prior rounds.
 
+## Architecture
+
+Next.js generates static HTML, CSS and JavaScript at build time. A single Node.js process serves those assets and the NestJS API. Only the server talks to PostgreSQL. Keeping the UI and API on one origin also keeps the browser session on one host.
+
+```mermaid
+flowchart TD
+    accTitle: Local request path and Docker Compose startup
+    accDescr: The browser reaches static assets and the API through one server. The API queries PostgreSQL. A setup job prepares both services.
+    B["Guest or staff browser"] -->|"HTTP on localhost"| W
+    subgraph app["app · Node.js"]
+        W["Express"] --> S["Next.js static export"]
+        W -->|"/api"| N["NestJS controllers"]
+        N --> L["Offers · Bookings · Calendar · Race lab"]
+    end
+    L -->|"pg connection pool"| D[("db · PostgreSQL 18")]
+    I["setup · runs once at startup"] -.->|"read-only app settings"| W
+    I -.->|"database initialization"| D
+    D --- V["Persistent database volume"]
+```
+
+### Technology stack
+
+| Layer | Implementation | Source |
+| --- | --- | --- |
+| Web | Next.js 16 App Router, React 19, React DOM, TypeScript 7 and CSS. Lucide icons, DM Sans and DM Serif Display via Fontsource. | [Pages](app/page.tsx) · [Layout](app/layout.tsx) · [Export](next.config.mjs) |
+| Server | Node.js 24, NestJS 12, Express 5 and `tsx`. Nest uses decorator metadata and RxJS. Zod validates request data. | [Entry point](server/main.ts) · [API](server/api.ts) |
+| Request handling | Helmet, a content security policy, `express-rate-limit`, signed cookies, the `cookie` parser and Node.js crypto. | [HTTP layer](server/http.ts) |
+| Data | PostgreSQL 18, `pg` connection pooling, parameterized SQL, relational constraints and JSONB offer snapshots. | [Database](server/db.ts) · [Schema](server/schema.sql) |
+| Local infrastructure | Docker Compose, a multi-stage Node.js build, PostgreSQL Alpine, generated credentials, named volumes and health checks. | [Compose](compose.yaml) · [Dockerfile](Dockerfile) · [Bootstrap](docker/init.mjs) |
+| Testing | Vitest, Node's test runner, V8 coverage, Playwright, Chromium and axe-core. | [Test suites](tests) · [Browser configuration](playwright.config.ts) |
+| Code quality | TypeScript compiler, ESLint, Oxlint, Prettier and npm audit. | [Scripts and versions](package.json) · [Lockfile](package-lock.json) |
+| Optional SQL lab | Python, Psycopg 3, pytest, coverage.py, Ruff, mypy, Pyright, Bandit, Vulture and pip-audit. | [Lab](lab/hotel_race.py) · [Checks](scripts/check-python.ps1) |
+
+### Hosted infrastructure
+
+The [VPROX deployment](https://booking.vprox.tech/) is a separate adaptation of the [original release](https://github.com/M7MDRAUF/Booking/tree/0a5e4d4e203643b30eb886b2731cd5c33f0ab3bb). The Compose file in this repository starts the local version.
+
+| Concern | Local clone | Hosted demo |
+| --- | --- | --- |
+| Traffic | The browser connects to a loopback port. | DNS points the booking subdomain to an Ubuntu VPS on Hostinger. Caddy terminates HTTPS and forwards requests over a Docker network. Vercel serves the [project gallery](https://vprox.tech/#booking). |
+| Identity | Signed guest cookie. No Google setup required. | Google Identity Services, ID token verification with `jose` on the server and revocable sessions. Staff still need a separate access code. |
+| Storage | PostgreSQL holds reservations. Favorites live in the browser. | Private PostgreSQL service with row-level security, per-account favorites and versioned booking history. |
+| Isolation | A session owns its trips and private race. | A Google account owns its trips and private race. Guests share catalog availability across accounts. |
+
+### Inventory model
+
+Each room type at a hotel has one capacity row per date. Each rate plan attaches a price to that row. Selling a Saver stay therefore reduces availability for Flexible stays too. The database stores one line per occupied night so the booking keeps its original price breakdown.
+
+```mermaid
+erDiagram
+    accTitle: Room inventory and reservations in the local database
+    accDescr: Each hotel has room types. Each type has daily inventory and reservations. Rates belong to inventory days. Nightly charges belong to reservations.
+    HOTEL ||--o{ ROOM_TYPE : offers
+    ROOM_TYPE ||--o{ INVENTORY_DAY : stocks
+    INVENTORY_DAY ||--o{ RATE_DAY : prices
+    ROOM_TYPE ||--o{ RESERVATION : identifies
+    RESERVATION ||--o{ RESERVATION_NIGHT : itemizes
+    HOTEL {
+        int id PK
+        text tz
+    }
+    ROOM_TYPE {
+        int hotel PK, FK
+        int kind PK
+        int guests
+    }
+    INVENTORY_DAY {
+        int hotel PK
+        int kind PK
+        date night PK
+        int capacity
+        int version
+    }
+    RATE_DAY {
+        int hotel PK
+        int kind PK
+        date night PK
+        text plan PK
+        int price
+    }
+    RESERVATION {
+        uuid id PK
+        int hotel FK
+        int kind FK
+        text scope
+        date arrival
+        date departure
+        text state
+        timestamptz expiry
+    }
+    RESERVATION_NIGHT {
+        uuid booking PK, FK
+        date night PK
+        int price
+    }
+```
+
+The diagram shows the inventory relationships and selected columns. The [full schema](server/schema.sql) also stores quotes, idempotency results, booking events and staff sessions.
+
+A stay occupies `[arrival, departure)`. A guest leaving on January 9 frees that night for a new arrival. The server still locks the checkout date to check departure restrictions. The local calendar is seeded through 400 days ahead and extended at startup.
+
+**Model boundary.** Rooms of one type are interchangeable. If a hotel preassigns physical rooms and a guest must stay in the same room, a free room on each night could still mean a different room every night. That case needs a room assignment check across the entire stay.
+
+## Concurrency and retries
+
+### Competing for the last room
+
+A search result can go stale immediately. A quote captures the offered prices without reducing capacity. The [hold transaction](server/booking.ts) locks inventory rows with `SELECT ... FOR UPDATE` in date order, reads the database clock, then runs a [fresh availability query](server/offers.ts). Every night must be open, priced and available.
+
+```mermaid
+sequenceDiagram
+    accTitle: Two independent guests request the last room
+    accDescr: The first transaction locks the shared date and commits a hold. The waiting transaction gets the lock, checks the updated occupancy and returns sold out.
+    participant A as Guest A
+    participant B as Guest B
+    participant API as Booking API
+    participant DB as PostgreSQL
+    A->>API: Request hold A
+    API->>DB: A locks rows in date order
+    B->>API: Request hold B
+    API->>DB: B waits for a shared row
+    API->>DB: A validates, writes and commits
+    API-->>A: 201 HELD
+    DB-->>API: B acquires the lock
+    API->>DB: B reads occupancy again
+    DB-->>API: Shared night sold out
+    API-->>B: 409 SOLD_OUT
+```
+
+Either guest can win. [Read Committed](https://www.postgresql.org/docs/18/transaction-iso.html) gives the query **after** the lock wait a fresh snapshot. A consistent [lock order](https://www.postgresql.org/docs/18/explicit-locking.html) reduces deadlock risk. The tradeoff is extra waiting for popular dates, including adjacent stays that share a checkout row.
+
+The two-guest [Race lab](server/demo.ts) also takes a transaction-scoped advisory lock to serialize a single session's round. The [100-client test](tests/race.ts) exercises the regular hold endpoint with independent sessions.
+
+### Reservation lifecycle
+
+```mermaid
+stateDiagram-v2
+    accTitle: Reservation lifecycle
+    accDescr: A hold can expire, be canceled or become a confirmed stay. Eligible confirmed stays can be rescheduled or canceled.
+    [*] --> HELD : All nights available
+    HELD --> EXPIRED : Deadline reached
+    HELD --> CANCELLED : Release
+    HELD --> CONFIRMED : Confirm before expiry
+    CONFIRMED --> CONFIRMED : Reschedule
+    CONFIRMED --> CANCELLED : Cancel
+```
+
+- **Retry** — The [idempotency handler](server/booking.ts) records the request input and result under `(owner, operation, key)` in the same transaction as the booking change. If the reply is lost after commit, a matching retry returns the stored reference. Reusing that key with different input returns `409 KEY_REUSED`.
+- **Expiry** — Availability counts confirmed stays and unexpired holds. An expired hold stops occupying capacity even if the stored state still reads `HELD`. The guest view derives `EXPIRED` from the database clock. A late confirmation returns `410 HOLD_EXPIRED`.
+- **Date changes** — The server locks the union of old and new dates, excludes the current booking from occupancy and checks the reviewed total. A failed change rolls back, leaving the original stay intact.
+- **Staff edits** — A [calendar update](server/admin.ts) checks the expected version under a row lock. A stale edit returns `409 STALE`. Reducing capacity below current occupancy returns `409 CAPACITY`.
+
+### Reproduce the race
+
+From a native installation with dependencies and the static build in place, run the two scenarios on a disposable checkout.
+
+```sh
+npm run db
+npm run race
+npm run db:stop
+```
+
+| [Recorded local run](docs/http-result.json) | Concurrent requests | Holds | Sold out | Technical errors | Stored stays |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Identical three-night stays | 100 | 1 | 99 | 0 | 1 |
+| Two three-night ranges sharing one night | 100 | 1 | 99 | 0 | 1 |
+
+The [test harness](tests/race.ts) first obtains 100 quotes in separate sessions. It holds a lock on the shared night until PostgreSQL reports 100 waiting requests, then releases the lock. Each run checks the winning row, all three nightly records and a denied confirmation by a different guest. The winner holds the room temporarily. Confirmation is a separate action.
+
+This measures correctness under contention on loopback. The harness raises the pool limit from 24 to 108 and deliberately blocks the requests, so the recorded timings cannot predict production throughput.
+
 ## HTTP API
 
 The local UI and API share an origin. Send `X-Rihal: web`, keep the session cookie and use `Content-Type: application/json` for JSON bodies. For a hold, confirmation, modification or cancellation, send an `Idempotency-Key` of 8–128 characters. Reuse it only when retrying the same operation with the same input.
@@ -145,4 +318,4 @@ The [SQL result](lab/result.json) and the [HTTP result](docs/http-result.json) m
 
 [Verification data](docs/checks.json) · [Editor checks](docs/vscode-checks.json) · [Photo credits](docs/photos.md)
 
-The original engineering notes are in Arabic. See the [implementation plan](docs/hotel-plan.md), [inventory decision](docs/adr/0001-hotel-inventory.md), [runtime decision](docs/adr/0002-runtime.md), [verification history](docs/verification.md), [interview guide](docs/interview-guide.md), [portfolio notes](docs/portfolio.md) and [glossary](GLOSSARY.md).
+The original engineering notes are in Arabic. See the [implementation plan](docs/hotel-plan.md), [inventory decision](docs/adr/0001-hotel-inventory.md), [runtime decision](docs/adr/0002-runtime.md), [verification history](docs/verification.md), and [glossary](GLOSSARY.md).
