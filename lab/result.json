@@ -1,0 +1,75 @@
+{
+  "server": "18.7",
+  "isolation": "read committed",
+  "utc": "2026-12-30T04:17:46.075641",
+  "arrival_departure": [
+    "2030-06-10",
+    "2030-06-13"
+  ],
+  "capacity_each_night": 1,
+  "unsafe_control": [
+    "held",
+    "held"
+  ],
+  "races": [
+    {
+      "waiting": 2,
+      "held": 1,
+      "sold_out": 1,
+      "stored": 1,
+      "winning_attempt": 2,
+      "winning_rate": "saver",
+      "odd_attempt_dates": [
+        "2030-06-10",
+        "2030-06-13"
+      ],
+      "even_attempt_dates": [
+        "2030-06-10",
+        "2030-06-13"
+      ]
+    },
+    {
+      "waiting": 100,
+      "held": 1,
+      "sold_out": 99,
+      "stored": 1,
+      "winning_attempt": 33,
+      "winning_rate": "flex",
+      "odd_attempt_dates": [
+        "2030-06-10",
+        "2030-06-13"
+      ],
+      "even_attempt_dates": [
+        "2030-06-10",
+        "2030-06-13"
+      ]
+    },
+    {
+      "waiting": 100,
+      "held": 1,
+      "sold_out": 99,
+      "stored": 1,
+      "winning_attempt": 34,
+      "winning_rate": "saver",
+      "odd_attempt_dates": [
+        "2030-06-12",
+        "2030-06-15"
+      ],
+      "even_attempt_dates": [
+        "2030-06-10",
+        "2030-06-13"
+      ]
+    }
+  ],
+  "checks_passed": [
+    "full_middle_night_no_partial_sale",
+    "adjacent_stays",
+    "missing_night",
+    "empty_range",
+    "expired_hold_reused",
+    "late_confirmation_rejected",
+    "confirmation_replayed_after_expiry",
+    "transaction_time_vs_wall_clock",
+    "nightly_counts_do_not_guarantee_fixed_room"
+  ]
+}

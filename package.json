@@ -1,0 +1,63 @@
+{
+  "name": "rihal-stays",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "db": "node scripts/db.mjs",
+    "build": "next build --webpack",
+    "start": "tsx server/main.ts",
+    "dev": "npm run db && npm run build && npm start",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "node --import tsx --experimental-test-coverage --test-coverage-include=server/*.ts --test --test-concurrency=1 tests/*.test.ts",
+    "e2e": "playwright test",
+    "race": "tsx tests/race.ts",
+    "lint": "eslint app server tests scripts docker shared.ts *.config.* && oxlint app server tests scripts docker shared.ts",
+    "format": "prettier --write app server tests scripts docker shared.ts *.config.* tools/lint/base.mjs",
+    "format:check": "prettier --check app server tests scripts docker shared.ts *.config.* tools/lint/base.mjs",
+    "unit": "vitest run --coverage",
+    "admin-code": "node scripts/db.mjs admin",
+    "db:stop": "node scripts/db.mjs stop",
+    "audit:all": "npm audit && npm audit --prefix tools/lint",
+    "verify": "npm run db && npm run format:check && npm run lint && npm run typecheck && npm run unit && npm test && npm run build && npm run e2e && npm run race && npm run audit:all"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "6.0.1",
+    "@fontsource/dm-serif-display": "6.0.0",
+    "@nestjs/common": "12.8.0",
+    "@nestjs/core": "12.8.0",
+    "@nestjs/platform-express": "12.8.0",
+    "cookie": "2.0.2",
+    "express": "5.3.0",
+    "express-rate-limit": "8.7.6",
+    "helmet": "9.0.0",
+    "lucide-react": "1.96.0",
+    "next": "16.5.3",
+    "pg": "8.23.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2",
+    "tsx": "4.23.18",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.1",
+    "@types/express": "5.0.6",
+    "@types/node": "26.6.12",
+    "@types/pg": "8.23.1",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitest/coverage-v8": "5.1.2",
+    "eslint": "10.17.0",
+    "oxlint": "1.100.0",
+    "prettier": "3.10.3",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  },
+  "engines": {
+    "node": ">=24.0.0",
+    "npm": ">=10"
+  }
+}
