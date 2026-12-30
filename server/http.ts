@@ -10,6 +10,7 @@ import helmet from 'helmet'
 import { rateLimit } from 'express-rate-limit'
 import { parseCookie } from 'cookie'
 import { ZodError } from 'zod'
+import { Demo } from './demo'
 import { Admin } from './admin'
 import { Guest, type Visitor } from './api'
 import { Problem } from './offers'
@@ -78,7 +79,7 @@ class Errors implements ExceptionFilter {
 }
 export async function start(db: Pool, port: number, staffCode = config.admin, host = '127.0.0.1') {
   @Module({
-    controllers: [Guest, Admin],
+    controllers: [Guest, Admin, Demo],
     providers: [
       { provide: 'PG', useValue: db },
       { provide: 'STAFF_CODE', useValue: staffCode },

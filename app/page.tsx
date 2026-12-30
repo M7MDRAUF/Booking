@@ -1,10 +1,11 @@
 'use client'
 import { useState, useEffect, useCallback, useRef } from 'react'
-import { Compass, CalendarDays, Heart, UserRound, ArrowUpRight } from 'lucide-react'
+import { FlaskConical, Compass, CalendarDays, Heart, UserRound, ArrowUpRight } from 'lucide-react'
 import { type Hotel, type Offer } from '../shared'
 import { Explore, defaultFilters, type Filters } from './Search'
 import { api, errorText, Modal } from './ui'
 import { Trips } from './Trips'
+import { Demo } from './Demo'
 import { Admin } from './Admin'
 import { Detail } from './Detail'
 
@@ -12,6 +13,7 @@ const navigation = [
   ['explore', 'Explore', Compass],
   ['trips', 'My trips', CalendarDays],
   ['saved', 'Saved', Heart],
+  ['lab', 'Race lab', FlaskConical],
 ] as const
 function savedState() {
   const defaults = defaultFilters()
@@ -188,7 +190,9 @@ export default function Home() {
             </button>
           </div>
         )}
-        {!hotels.length ? null : page === 'admin' ? (
+        {!hotels.length ? null : page === 'lab' ? (
+          <Demo />
+        ) : page === 'admin' ? (
           <Admin />
         ) : page === 'trips' ? (
           <Trips hotels={hotels} home={home} />
