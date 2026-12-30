@@ -1,0 +1,255 @@
+{
+  "verifiedAt": "2026-12-30T06:16:01.773Z",
+  "editor": "Visual Studio Code 1.151.0",
+  "extensions": {
+    "ms-python.vscode-pylance": "2026.4.1",
+    "github.copilot-chat": "0.79.0",
+    "newbpydev.mcp-diagnostics-extension": "1.4.1",
+    "vscode.typescript-language-features": "10.0.0"
+  },
+  "chat": {
+    "environment": "Local chat participant in an extension development host on booking",
+    "invocationTokenPresent": true,
+    "startedAt": "2026-12-30T06:07:34.359Z",
+    "finishedAt": "2026-12-30T06:09:57.790Z",
+    "steps": [
+      "run_in_terminal",
+      "send_to_terminal",
+      "get_terminal_output",
+      "send_to_terminal (.exit)"
+    ],
+    "expected": "rihal:rihal-stays:7.1.2",
+    "seenInSendResult": true,
+    "seenInReadResult": true
+  },
+  "errors": {
+    "tool": "copilot_getErrors",
+    "name": "get_errors",
+    "checkedAt": "2026-12-30T06:13:50.694Z",
+    "files": 42,
+    "clean": 42,
+    "compileErrors": 0,
+    "diagnostics": [],
+    "initial": "One Pylance reportArgumentType on the nightly set example (lab/hotel_race.py:327). Corrected and rechecked."
+  },
+  "pylance": {
+    "registeredTool": "mcp_pylance_mcp_s_pylanceFileSyntaxErrors",
+    "toolsDiscovered": 21,
+    "syntaxCheck": [
+      "lab/hotel_race.py",
+      "lab/test_hotel.py",
+      "lab/__init__.py"
+    ],
+    "notVerified": [],
+    "syntaxErrors": 0,
+    "retry": {
+      "file": "lab/hotel_race.py",
+      "priorAttempt": "timeout outside chat",
+      "context": "VS Code Local chat",
+      "status": "No syntax errors found",
+      "finishedAt": "2026-12-30T06:16:01.773Z"
+    }
+  },
+  "mcp": {
+    "extension": "newbpydev.mcp-diagnostics-extension@1.4.1",
+    "server": {
+      "name": "vscode-diagnostics-server",
+      "version": "1.2.11"
+    },
+    "registeredTools": [
+      "mcp_vscode-diagno_getProblems",
+      "mcp_vscode-diagno_getProblemsForFile",
+      "mcp_vscode-diagno_getWorkspaceSummary"
+    ],
+    "invoked": [
+      "getProblems",
+      "getProblemsForFile",
+      "getWorkspaceSummary"
+    ],
+    "config": ".vscode/mcp.json",
+    "exportCheckedAt": "2026-12-30T06:14:19.252Z",
+    "exportCount": 0,
+    "projectSummary": 0,
+    "fileChecks": [
+      {
+        "path": "lab/hotel_race.py",
+        "issues": 0
+      },
+      {
+        "path": "lab/test_hotel.py",
+        "issues": 0
+      },
+      {
+        "path": "lab/__init__.py",
+        "issues": 0
+      },
+      {
+        "path": "server/admin.ts",
+        "issues": 0
+      },
+      {
+        "path": "server/api.ts",
+        "issues": 0
+      },
+      {
+        "path": "server/booking.ts",
+        "issues": 0
+      },
+      {
+        "path": "server/db.ts",
+        "issues": 0
+      },
+      {
+        "path": "server/demo.ts",
+        "issues": 0
+      },
+      {
+        "path": "server/http.ts",
+        "issues": 0
+      },
+      {
+        "path": "server/main.ts",
+        "issues": 0
+      },
+      {
+        "path": "server/offers.ts",
+        "issues": 0
+      },
+      {
+        "path": "app/Admin.tsx",
+        "issues": 0
+      },
+      {
+        "path": "app/Demo.tsx",
+        "issues": 0
+      },
+      {
+        "path": "app/Detail.tsx",
+        "issues": 0
+      },
+      {
+        "path": "app/layout.tsx",
+        "issues": 0
+      },
+      {
+        "path": "app/page.tsx",
+        "issues": 0
+      },
+      {
+        "path": "app/Search.tsx",
+        "issues": 0
+      },
+      {
+        "path": "app/Trips.tsx",
+        "issues": 0
+      },
+      {
+        "path": "app/ui.tsx",
+        "issues": 0
+      },
+      {
+        "path": "tests/admin.spec.ts",
+        "issues": 0
+      },
+      {
+        "path": "tests/admin.test.ts",
+        "issues": 0
+      },
+      {
+        "path": "tests/date.vitest.ts",
+        "issues": 0
+      },
+      {
+        "path": "tests/db.test.ts",
+        "issues": 0
+      },
+      {
+        "path": "tests/demo.spec.ts",
+        "issues": 0
+      },
+      {
+        "path": "tests/fixture.ts",
+        "issues": 0
+      },
+      {
+        "path": "tests/guest.spec.ts",
+        "issues": 0
+      },
+      {
+        "path": "tests/hold.test.ts",
+        "issues": 0
+      },
+      {
+        "path": "tests/http.test.ts",
+        "issues": 0
+      },
+      {
+        "path": "tests/lifecycle.test.ts",
+        "issues": 0
+      },
+      {
+        "path": "tests/offers.test.ts",
+        "issues": 0
+      },
+      {
+        "path": "tests/quality.spec.ts",
+        "issues": 0
+      },
+      {
+        "path": "tests/race.ts",
+        "issues": 0
+      },
+      {
+        "path": "tests/regressions.spec.ts",
+        "issues": 0
+      },
+      {
+        "path": "tests/setup.ts",
+        "issues": 0
+      },
+      {
+        "path": "tests/site.ts",
+        "issues": 0
+      },
+      {
+        "path": "scripts/db.mjs",
+        "issues": 0
+      },
+      {
+        "path": "eslint.config.mjs",
+        "issues": 0
+      },
+      {
+        "path": "next.config.mjs",
+        "issues": 0
+      },
+      {
+        "path": "playwright.config.ts",
+        "issues": 0
+      },
+      {
+        "path": "shared.ts",
+        "issues": 0
+      },
+      {
+        "path": "vitest.config.mts",
+        "issues": 0
+      },
+      {
+        "path": "tools/lint/base.mjs",
+        "issues": 0
+      }
+    ],
+    "scope": "Active booking export was empty after cleanup. The extension can fall back to its own folder on an empty export. Verification also required native get_errors and getDiagnostics on the listed files."
+  },
+  "checks": {
+    "pythonTestCount": 1,
+    "pythonCoverage": 95,
+    "pythonScope": "lab (3 files)",
+    "cli": [
+      "uv pip check",
+      "scripts/check-python.ps1",
+      "npm run verify"
+    ]
+  }
+}

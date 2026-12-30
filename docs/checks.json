@@ -1,0 +1,172 @@
+{
+  "recordedAt": "2026-12-30T06:05:03.5923605Z",
+  "environment": {
+    "node": "v24.24.0",
+    "os": "win32",
+    "database": "18.7",
+    "framework": "Next.js 16.5.3 / NestJS 12.8.0",
+    "editor": "Visual Studio Code 1.151.0"
+  },
+  "results": {
+    "verifyCommand": "npm run verify",
+    "verifyExitCode": 0,
+    "finishedAt": "2026-12-30T06:07:17.0328329Z",
+    "static": [
+      "Prettier",
+      "ESLint",
+      "Oxlint",
+      "tsc --noEmit",
+      "next build --webpack"
+    ],
+    "nodeIntegration": {
+      "passed": 12,
+      "failed": 0,
+      "measuredServerLineCoverage": 97.88,
+      "branchCoverage": 90.99,
+      "functionCoverage": 97.99,
+      "cases": [
+        "✔ property, version, immutable price, capacity and two writers (464.7805ms)",
+        "✔ seed is repeatable, inventory is shared by both plans and guarded (399.55ms)",
+        "✔ last room, independent rate plans, partial overlap and replay (434.0752ms)",
+        "✔ middle night, price change, duplicate concurrent request, owner and atomic rollback (531.2432ms)",
+        "✔ expired quote and a failed last write leave no hold, lines or consumed key (417.9293ms)",
+        "✔ access boundaries, validation, retries and manager edits through HTTP (2605.4574ms)",
+        "✔ staff audit entries distinguish two authorized sessions (554.9007ms)",
+        "✔ guest authorization expires on the server even when the client resends the cookie (460.1124ms)",
+        "✔ an expired race action cannot confirm a different hold (497.1932ms)",
+        "✔ ownership, confirm, lost response after deadline, change and cancel once (566.9974ms)",
+        "✔ expiry without worker, reject first late confirmation, saver policy (409.128ms)",
+        "✔ price snapshot, filters, calendar completeness and departure (552.2134ms)"
+      ]
+    },
+    "vitest": {
+      "passed": 2,
+      "failed": 0,
+      "coverageScope": "shared.ts"
+    },
+    "playwright": {
+      "passed": 14,
+      "failed": 0,
+      "engine": "Chromium",
+      "retries": 0,
+      "journeys": [
+        "ok  1 tests\\admin.spec.ts:2:1 › hotel staff, version conflict, saved price, sign out (2.9s)",
+        "ok  2 tests\\admin.spec.ts:25:1 › a real manager update between quote and checkout requires renewed consent (6.1s)",
+        "ok  3 tests\\demo.spec.ts:2:1 › two real overlapping attempts, isolated visitors, reload, full expiry and retry (31.3s)",
+        "ok  4 tests\\guest.spec.ts:12:1 › dates, filters, favorite, keyboard, accessibility and mobile layout (14.3s)",
+        "ok  5 tests\\guest.spec.ts:48:1 › lost confirmation response, reload, isolation, modification and cancellation (2.3s)",
+        "ok  6 tests\\guest.spec.ts:81:1 › mobile checkout + exit hold (960ms)",
+        "ok  7 tests\\guest.spec.ts:89:1 › guest handles repricing and inventory errors before paying (1.1s)",
+        "ok  8 tests\\quality.spec.ts:3:1 › guest menu, flexible dates, gallery, mobile, lab confirmation and reset (1.9s)",
+        "ok  9 tests\\regressions.spec.ts:17:1 › a delayed calendar cannot change the selected room or restore a logged-out dashboard (1.4s)",
+        "ok 10 tests\\regressions.spec.ts:84:1 › do not approve stale dates after a late price preview (1.2s)",
+        "ok 11 tests\\regressions.spec.ts:109:1 › a lost change response reuses the same intent and only changes the booking once (1.6s)",
+        "ok 12 tests\\regressions.spec.ts:134:1 › a price conflict forces a fresh review before a second date change (1.2s)",
+        "ok 13 tests\\regressions.spec.ts:144:1 › one missing race request does not appear as a sold-out response (563ms)",
+        "ok 14 tests\\regressions.spec.ts:154:1 › saved items and search recover from obsolete browser storage (553ms)"
+      ]
+    },
+    "python": {
+      "command": "scripts/check-python.ps1",
+      "exitCode": 0,
+      "pytest": 1,
+      "coverage": 95,
+      "start": "2026-12-30T06:08:11.3679468Z",
+      "finishedAt": "2026-12-30T06:08:27.0705343Z",
+      "lastCheckedWithIDE": "2026-12-30T06:16:01.773Z"
+    },
+    "ide": {
+      "api": "VS Code get_errors, Pylance and MCP Diagnostics",
+      "files": [
+        "lab/hotel_race.py",
+        "lab/test_hotel.py",
+        "lab/__init__.py",
+        "server/admin.ts",
+        "server/api.ts",
+        "server/booking.ts",
+        "server/db.ts",
+        "server/demo.ts",
+        "server/http.ts",
+        "server/main.ts",
+        "server/offers.ts",
+        "app/Admin.tsx",
+        "app/Demo.tsx",
+        "app/Detail.tsx",
+        "app/layout.tsx",
+        "app/page.tsx",
+        "app/Search.tsx",
+        "app/Trips.tsx",
+        "app/ui.tsx",
+        "tests/admin.spec.ts",
+        "tests/admin.test.ts",
+        "tests/date.vitest.ts",
+        "tests/db.test.ts",
+        "tests/demo.spec.ts",
+        "tests/fixture.ts",
+        "tests/guest.spec.ts",
+        "tests/hold.test.ts",
+        "tests/http.test.ts",
+        "tests/lifecycle.test.ts",
+        "tests/offers.test.ts",
+        "tests/quality.spec.ts",
+        "tests/race.ts",
+        "tests/regressions.spec.ts",
+        "tests/setup.ts",
+        "tests/site.ts",
+        "scripts/db.mjs",
+        "eslint.config.mjs",
+        "next.config.mjs",
+        "playwright.config.ts",
+        "shared.ts",
+        "vitest.config.mts",
+        "tools/lint/base.mjs"
+      ],
+      "diagnostics": [],
+      "getErrors": 42,
+      "pylanceSyntax": [
+        "lab/hotel_race.py",
+        "lab/test_hotel.py",
+        "lab/__init__.py"
+      ],
+      "unavailable": [],
+      "terminalMarker": "rihal:rihal-stays:7.1.2",
+      "checkedAt": "2026-12-30T06:16:01.773Z",
+      "evidence": "vscode-checks.json"
+    },
+    "race": {
+      "startedAt": "2026-12-30T06:07:02.770Z",
+      "evidence": "http-result.json",
+      "rounds": [
+        {
+          "scenario": "same-stay",
+          "waiters": 100,
+          "held": 1,
+          "conflicts": 99,
+          "errors": 0,
+          "durationMs": 1534
+        },
+        {
+          "scenario": "overlap-one-night",
+          "waiters": 100,
+          "held": 1,
+          "conflicts": 99,
+          "errors": 0,
+          "durationMs": 1883
+        }
+      ]
+    },
+    "npmAudit": 0,
+    "pipAudit": 0,
+    "liveStaffCheck": {
+      "signIn": 201,
+      "authorizedCalendar": 200,
+      "days": 7,
+      "otherHotel": 403,
+      "afterLogout": 403
+    },
+    "secretsScan": {
+      "files": 92,
+      "matched": 0
+    }
+  }
+}

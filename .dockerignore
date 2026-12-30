@@ -1,0 +1,16 @@
+**
+!package.json
+!package-lock.json
+!tsconfig.json
+!next.config.mjs
+!shared.ts
+!app/
+!app/**
+!server/
+!server/**
+!scripts/
+!scripts/db.mjs
+!public/
+!public/**
+!docker/
+!docker/init.mjs
